@@ -1,0 +1,71 @@
+[project]
+name = "reports-backend"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "dishka",
+    "fastapi",
+    "pydantic",
+    "uvicorn",
+    "clickhouse-connect",
+    "python-jose[cryptography]",
+    "python-dotenv",
+    "httpx",
+    "python-multipart"
+]
+
+
+# ====================================================================
+
+
+[tool.ruff]
+line-length = 88
+target-version = "py313"
+
+exclude = [
+    ".git",
+    "__pycache__",
+    ".mypy_cache",
+    ".ruff_cache",
+    ".venv",
+    "venv",
+    "migrations"
+]
+
+fix = true
+unsafe-fixes = true
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "I"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+force-single-line = false
+
+
+# ====================================================================
+
+
+[tool.pyright]
+pythonVersion = "3.13"
+
+include = ["."]
+exclude = [
+    ".venv",
+    "**/migrations/**",
+    "**/.*",
+    "**/node_modules",
+    "__pycache__",
+    ".pytest_cache",
+    ".ruff_cache",
+    "dist",
+]
+
+typeCheckingMode = "standard"
